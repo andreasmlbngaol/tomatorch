@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Google Sans Flex Variable", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-soft: var(--outline-soft);
+
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #101412;
+  --surface: #171b18;
+  --surface-low: #1a1f1b;
+  --surface-container: #1f2420;
+  --surface-high: #2a302b;
+  --surface-highest: #353b36;
+
+  --primary: #9ed69b;
+  --on-primary: #0b3a12;
+  --primary-hover: #b5e8b0;
+  --primary-container: #2a5a2f;
+  --on-primary-container: #c3f5bd;
+
+  --secondary: #ffb59f;
+  --on-secondary: #561f10;
+  --secondary-container: #6e3a24;
+  --on-secondary-container: #ffdbcb;
+
+  --tertiary: #e8c46a;
+  --on-tertiary: #3d2e00;
+  --tertiary-container: #5a4600;
+  --on-tertiary-container: #ffe08a;
+
+  --on-surface: #e1e4dd;
+  --on-surface-variant: #c1c8bb;
+  --outline: #444a41;
+  --outline-soft: #2a302b;
+
+  --error: #ffb4ab;
+  --error-container: #3b1219;
+  --success: #b7f0a8;
+  --success-container: #1f3a1c;
+  --warning-container: #3a2a12;
+  --on-warning-container: #ffd18a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #f7faf4;
+  --surface: #ffffff;
+  --surface-low: #f1f5ee;
+  --surface-container: #ebf0e8;
+  --surface-high: #e2e8df;
+  --surface-highest: #d9e1d6;
+
+  --primary: #3f6b3f;
+  --on-primary: #ffffff;
+  --primary-hover: #345a34;
+  --primary-container: #c3f0c0;
+  --on-primary-container: #00210a;
+
+  --secondary: #a64b2a;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdcc7;
+  --on-secondary-container: #3a1500;
+
+  --tertiary: #7a5900;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ffe08a;
+  --on-tertiary-container: #261a00;
+
+  --on-surface: #191c18;
+  --on-surface-variant: #43483f;
+  --outline: #c3c9bf;
+  --outline-soft: #e0e6dd;
+
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --success: #2c6b2f;
+  --success-container: #c9f0c4;
+  --warning-container: #ffe2b8;
+  --on-warning-container: #4a2f00;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .m3-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  .display-page {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .display-section {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  .display-stat {
+    font-size: clamp(3rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .body-lead {
+    font-size: clamp(1.05rem, 1.2vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--on-surface-variant);
+  }
+
+  .m3-card {
+    background: var(--surface);
+    border: 1px solid color-mix(in oklab, var(--outline) 45%, transparent);
+    border-radius: 1.5rem;
+  }
+
+  .m3-focus:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .m3-skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface-high) 25%,
+      var(--surface-highest) 37%,
+      var(--surface-high) 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* M3 Expressive shape morph. Unlayered on purpose so the shape wins over
+   radius utilities and the transition is not replaced by transition-colors. */
+.m3-shape-morph {
+  transition:
+    border-radius 250ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 250ms cubic-bezier(0.2, 0, 0, 1),
+    color 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Icon buttons morph from circle to squircle while pressed. */
+.m3-icon-morph {
+  transition:
+    border-radius 250ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 250ms cubic-bezier(0.2, 0, 0, 1),
+    color 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-icon-morph:active {
+  border-radius: 0.85rem;
+}
+
+/* Connected button group items morph between the connected shape and a pill. */
+.m3-group-morph {
+  transition:
+    border-radius 250ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 250ms cubic-bezier(0.2, 0, 0, 1),
+    color 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

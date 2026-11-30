@@ -1,0 +1,47 @@
+[project]
+name = "tomatorch"
+version = "0.1.0"
+description = "Tomato leaf disease classification with EfficientNetV2 (PyTorch), from data wrangling to a Flask inference API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.14.0",
+    "torchvision>=0.29.0",
+    "numpy>=2.5.0",
+    "polars>=2.1.0",
+    "pillow>=13.0.0",
+    "scipy>=1.18.0",
+    "scikit-learn>=1.9.0",
+    "matplotlib>=3.11.0",
+    "seaborn>=0.13.2",
+    "tqdm>=4.70.0",
+    "imagehash>=4.3.2",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbformat>=5.11.0",
+]
+backend = [
+    "flask>=3.1.3",
+    "flask-cors>=6.0.5",
+    "gunicorn>=26.2.0",
+    "google-genai>=2.34.0",
+    "python-dotenv>=1.2.4",
+    "pytest>=9.2.0",
+]
+
+# The project is a notebook workspace, not a distributable package.
+[tool.uv]
+package = false
+
+# CUDA wheels so training runs on the local GPU (RTX 3050, Ampere).
+# torch 2.14.1 + torchvision 0.29.1 are the newest cu126 builds available.
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
