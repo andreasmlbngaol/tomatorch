@@ -7,19 +7,38 @@ from pathlib import Path
 
 import torch
 from torch import nn
-from torchvision.models import EfficientNet_V2_M_Weights, efficientnet_v2_m
+from torchvision.models import (
+    EfficientNet_V2_L_Weights,
+    EfficientNet_V2_M_Weights,
+    EfficientNet_V2_S_Weights,
+    efficientnet_v2_l,
+    efficientnet_v2_m,
+    efficientnet_v2_s,
+)
 
 from .config import CLASS_NAMES, DROPOUT, MODEL_NAME, NUM_CLASSES
+
+MODEL_SPECS = {
+    "efficientnet_v2_s": (efficientnet_v2_s, EfficientNet_V2_S_Weights.IMAGENET1K_V1),
+    "efficientnet_v2_m": (efficientnet_v2_m, EfficientNet_V2_M_Weights.IMAGENET1K_V1),
+    "efficientnet_v2_l": (efficientnet_v2_l, EfficientNet_V2_L_Weights.IMAGENET1K_V1),
+}
 
 
 def build_model(
     num_classes: int = NUM_CLASSES,
     dropout: float = DROPOUT,
     pretrained: bool = True,
+    model_name: str = MODEL_NAME,
 ) -> nn.Module:
-    """ImageNet-initialised EfficientNetV2-M with a dropout + linear head."""
-    weights = EfficientNet_V2_M_Weights.IMAGENET1K_V1 if pretrained else None
-    model = efficientnet_v2_m(weights=weights)
+    """ImageNet-initialised EfficientNetV2 backbone with a dropout + linear head."""
+    if model_name not in MODEL_SPECS:
+        raise ValueError(
+            f"unsupported model_name {model_name!r}; expected one of {sorted(MODEL_SPECS)}"
+        )
+    builder, weights_enum = MODEL_SPECS[model_name]
+    weights = weights_enum if pretrained else None
+    model = builder(weights=weights)
 
     in_features = model.classifier[1].in_features
     model.classifier = nn.Sequential(
@@ -88,7 +107,8 @@ def save_checkpoint(model: nn.Module, path: Path, metadata: dict) -> Path:
     """Save weights plus the metadata needed to rebuild the model later."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"model_state": model.state_dict(), "metadata": metadata}, path)
+    raw_model = getattr(model, "_orig_mod", model)
+    torch.save({"model_state": raw_model.state_dict(), "metadata": metadata}, path)
     return path
 
 
@@ -117,6 +137,7 @@ def load_checkpoint(
         num_classes=len(class_names),
         dropout=metadata.get("dropout", DROPOUT),
         pretrained=pretrained,
+        model_name=saved_model,
     )
     model.load_state_dict(payload["model_state"])
     model.to(device)

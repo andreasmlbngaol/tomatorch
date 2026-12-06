@@ -65,12 +65,26 @@ HEALTHY_CLASS = "Tomato___healthy"
 
 # Swapping the backbone only requires changing this one value; the factory in
 # nbutils.models knows how to build the matching architecture.
-MODEL_NAME = "efficientnet_v2_m"
+MODEL_NAME = "efficientnet_v2_l"
 DROPOUT = 0.3
 
-IMAGE_SIZE = 224
-IMAGENET_MEAN = (0.485, 0.456, 0.406)
-IMAGENET_STD = (0.229, 0.224, 0.225)
+# PlantVillage raw/color images are natively 256x256, and 256 is Tensor-Core-
+# friendly (multiple of 32) without wasting compute upscaling past native resolution.
+IMAGE_SIZE = 256
+
+# torchvision's EfficientNetV2-L IMAGENET1K_V1 weights use [-1, 1] normalisation
+# (mean=0.5, std=0.5), whereas V2-S and V2-M use standard ImageNet stats.
+MODEL_NORMALIZATION: dict[
+    str, tuple[tuple[float, float, float], tuple[float, float, float]]
+] = {
+    "efficientnet_v2_s": ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
+    "efficientnet_v2_m": ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
+    "efficientnet_v2_l": ((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+}
+IMAGENET_MEAN, IMAGENET_STD = MODEL_NORMALIZATION.get(
+    MODEL_NAME,
+    ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
+)
 
 SEED = 42
 SPLIT_RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}
